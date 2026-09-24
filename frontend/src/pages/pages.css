@@ -1,0 +1,583 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #10142B;
+    --card: #171C3A;
+    --card-border: #292F55;
+    --text: #F1F2FA;
+    --muted: #8A90B8;
+    --accent-1: #6C5CE7;
+    --accent-2: #00CEC9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+}
+
+/* =========================
+   MAIN HOME PAGE
+   ========================= */
+
+.ZaanChat-wrapper {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background:
+            radial-gradient(circle at 50% 30%, rgba(108, 92, 231, 0.12), transparent 60%),
+            var(--bg);
+
+    padding: 40px 20px;
+}
+
+/* =========================
+   LOGO
+   ========================= */
+
+.logo {
+    margin: 0 0 36px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    color: var(--text);
+}
+
+/* =========================
+   CARD
+   ========================= */
+
+.card {
+    position: relative;
+    width: 360px;
+    max-width: 100%;
+
+    padding: 40px 34px;
+
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+
+    box-shadow:
+            0 25px 50px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+/* =========================
+   BUTTON CONTAINER
+   ========================= */
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* =========================
+   COMMON BUTTON
+   ========================= */
+
+.card button ,.card a{
+    width: 100%;
+
+    padding: 15px 20px;
+
+    border-radius: 12px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+    text-decoration: none;
+    display: block;
+}
+
+/* =========================
+   CREATE CHAT
+   ========================= */
+
+.btn-primary {
+    border: none;
+
+    color: #0D0F22;
+
+    background: linear-gradient(
+            90deg,
+            var(--accent-2),
+            var(--accent-1)
+    );
+
+    box-shadow: 0 10px 24px rgba(108, 92, 231, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(108, 92, 231, 0.5);
+}
+
+/* =========================
+   JOIN CHAT
+   ========================= */
+
+.btn-secondary {
+    border: 1px solid var(--card-border);
+
+    color: var(--text);
+
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+
+    border-color: var(--accent-2);
+    color: var(--accent-2);
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 34px;
+    }
+
+    .card {
+        padding: 30px 22px;
+    }
+}
+
+/* =========================
+   CREATE CHAT PAGE
+   ========================= */
+
+.create-chat-wrapper {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background:
+            radial-gradient(circle at 50% 30%, rgba(108, 92, 231, 0.12), transparent 60%),
+            var(--bg);
+
+    padding: 40px 20px;
+}
+
+.create-chat-wrapper h1 {
+    margin: 0 0 30px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    color: var(--text);
+}
+
+.create-chat-wrapper form {
+    width: 360px;
+    max-width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 36px 32px;
+
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+
+    box-shadow:
+            0 25px 50px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+.create-chat-wrapper input {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.create-chat-wrapper input::placeholder {
+    color: var(--muted);
+}
+
+.create-chat-wrapper input:focus {
+    border-color: var(--accent-2);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.create-chat-wrapper button {
+    width: 100%;
+
+    margin-top: 6px;
+
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #0D0F22;
+
+    background: linear-gradient(
+            90deg,
+            var(--accent-2),
+            var(--accent-1)
+    );
+
+    box-shadow: 0 10px 24px rgba(108, 92, 231, 0.35);
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.create-chat-wrapper button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(108, 92, 231, 0.5);
+}
+
+@media (max-width: 480px) {
+    .create-chat-wrapper h1 {
+        font-size: 28px;
+    }
+
+    .create-chat-wrapper form {
+        padding: 28px 22px;
+    }
+}
+/* =========================
+   JOIN CHAT PAGE
+   ========================= */
+
+.join-chat-wrapper {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+
+    background:
+            radial-gradient(circle at 50% 30%, rgba(108, 92, 231, 0.12), transparent 60%),
+            var(--bg);
+
+    padding: 40px 20px;
+}
+
+.join-chat-wrapper h1 {
+    margin: 0;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    color: var(--text);
+}
+
+/* the unnamed div wrapping input + button */
+.join-chat-wrapper > div {
+    width: 360px;
+    max-width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    padding: 36px 32px;
+
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+
+    box-shadow:
+            0 25px 50px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+.join-chat-wrapper input {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+
+    outline: none;
+
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.join-chat-wrapper input::placeholder {
+    letter-spacing: normal;
+    text-transform: none;
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.join-chat-wrapper input:focus {
+    border-color: var(--accent-2);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.join-chat-wrapper button {
+    width: 100%;
+
+    margin-top: 6px;
+
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #0D0F22;
+
+    background: linear-gradient(
+            90deg,
+            var(--accent-2),
+            var(--accent-1)
+    );
+
+    box-shadow: 0 10px 24px rgba(108, 92, 231, 0.35);
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.join-chat-wrapper button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(108, 92, 231, 0.5);
+}
+
+@media (max-width: 480px) {
+    .join-chat-wrapper h1 {
+        font-size: 28px;
+    }
+
+    .join-chat-wrapper > div {
+        padding: 28px 22px;
+    }
+}
+/* =========================
+   CHAT ROOM PAGE
+   ========================= */
+
+.chatroom-wrapper {
+    height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--bg);
+}
+
+/* HEADER (1st div) */
+
+.chatroom-wrapper > div:nth-child(1) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 18px 24px;
+
+    background: var(--card);
+    border-bottom: 1px solid var(--card-border);
+
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+
+    text-align: left;
+}
+
+.chatroom-wrapper > div:nth-child(1) h2 {
+    margin: 0;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    color: var(--text);
+}
+
+
+/* MESSAGE AREA (2nd div) — grows to fill space, scrolls */
+.chatroom-wrapper > div:nth-child(2) {
+    flex: 1;
+
+    padding: 24px;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* single message bubble, WhatsApp-style */
+.chatroom-wrapper > div:nth-child(2) strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--accent-2);
+}
+
+.chatroom-wrapper > div:nth-child(2) p {
+    margin: 0;
+    max-width: 60%;
+
+    padding: 10px 16px;
+
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 4px 16px 16px 16px;
+
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* INPUT BAR (3rd div) */
+.chatroom-wrapper > div:nth-child(3) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px 20px;
+
+    background: var(--card);
+    border-top: 1px solid var(--card-border);
+}
+
+.chatroom-wrapper > div:nth-child(3) input {
+    flex: 1;
+
+    padding: 13px 18px;
+
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+
+    outline: none;
+
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.chatroom-wrapper > div:nth-child(3) input::placeholder {
+    color: var(--muted);
+}
+
+.chatroom-wrapper > div:nth-child(3) input:focus {
+    border-color: var(--accent-2);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.chatroom-wrapper > div:nth-child(3) button {
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: linear-gradient(
+            90deg,
+            var(--accent-2),
+            var(--accent-1)
+    );
+
+    color: #0D0F22;
+    font-size: 18px;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.35);
+
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chatroom-wrapper > div:nth-child(3) button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 10px 24px rgba(108, 92, 231, 0.5);
+}
