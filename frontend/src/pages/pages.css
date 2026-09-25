@@ -46,10 +46,6 @@ body {
     padding: 40px 20px;
 }
 
-/* =========================
-   LOGO
-   ========================= */
-
 .logo {
     margin: 0 0 36px;
 
@@ -60,10 +56,6 @@ body {
 
     color: var(--text);
 }
-
-/* =========================
-   CARD
-   ========================= */
 
 .card {
     position: relative;
@@ -81,21 +73,13 @@ body {
             0 0 0 1px rgba(255, 255, 255, 0.02) inset;
 }
 
-/* =========================
-   BUTTON CONTAINER
-   ========================= */
-
 .actions {
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-/* =========================
-   COMMON BUTTON
-   ========================= */
-
-.card button ,.card a{
+.card button, .card a {
     width: 100%;
 
     padding: 15px 20px;
@@ -113,10 +97,6 @@ body {
     text-decoration: none;
     display: block;
 }
-
-/* =========================
-   CREATE CHAT
-   ========================= */
 
 .btn-primary {
     border: none;
@@ -137,10 +117,6 @@ body {
     box-shadow: 0 14px 30px rgba(108, 92, 231, 0.5);
 }
 
-/* =========================
-   JOIN CHAT
-   ========================= */
-
 .btn-secondary {
     border: 1px solid var(--card-border);
 
@@ -155,10 +131,6 @@ body {
     border-color: var(--accent-2);
     color: var(--accent-2);
 }
-
-/* =========================
-   MOBILE
-   ========================= */
 
 @media (max-width: 480px) {
     .logo {
@@ -291,6 +263,7 @@ body {
         padding: 28px 22px;
     }
 }
+
 /* =========================
    JOIN CHAT PAGE
    ========================= */
@@ -323,7 +296,6 @@ body {
     color: var(--text);
 }
 
-/* the unnamed div wrapping input + button */
 .join-chat-wrapper > div {
     width: 360px;
     max-width: 100%;
@@ -422,11 +394,14 @@ body {
         padding: 28px 22px;
     }
 }
+
 /* =========================
    CHAT ROOM PAGE
    ========================= */
 
 .chatroom-wrapper {
+    position: relative; /* anchor for members-menu */
+
     height: 100vh;
     width: 100%;
 
@@ -437,20 +412,18 @@ body {
 }
 
 /* HEADER (1st div) */
-
 .chatroom-wrapper > div:nth-child(1) {
+    height: 64px;
+
     display: flex;
     align-items: center;
-    justify-content: flex-start;
 
-    padding: 18px 24px;
+    padding: 0 24px;
 
     background: var(--card);
     border-bottom: 1px solid var(--card-border);
 
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-
-    text-align: left;
 }
 
 .chatroom-wrapper > div:nth-child(1) h2 {
@@ -464,23 +437,33 @@ body {
     color: var(--text);
 }
 
-
-/* MESSAGE AREA (2nd div) — grows to fill space, scrolls */
-.chatroom-wrapper > div:nth-child(2) {
+/* MESSAGE LIST (3rd div) — flex column, this is where bubbles stack.
+   min-height: 0 lets it scroll properly instead of pushing the input bar off-screen. */
+.chatroom-wrapper > div:nth-child(3) {
     flex: 1;
+    min-height: 0;
 
     padding: 24px;
     overflow-y: auto;
 
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    gap: 14px;
 }
 
-/* single message bubble, WhatsApp-style */
-.chatroom-wrapper > div:nth-child(2) strong {
-    display: block;
+/* EACH MESSAGE — the wrapper div that Message.jsx renders.
+   :not(.chat-input-bar) stops this from ever grabbing the input bar,
+   no matter where in the tree it ends up. */
+.chatroom-wrapper > div:nth-child(3) > div:not(.chat-input-bar) {
+    display: flex;
+    flex-direction: column;
 
+    align-self: flex-start;
+    max-width: 60%;
+    width: fit-content;
+}
+
+.chatroom-wrapper > div:nth-child(3) > div:not(.chat-input-bar) strong {
     margin-bottom: 4px;
 
     font-family: 'Inter', sans-serif;
@@ -490,9 +473,8 @@ body {
     color: var(--accent-2);
 }
 
-.chatroom-wrapper > div:nth-child(2) p {
+.chatroom-wrapper > div:nth-child(3) > div:not(.chat-input-bar) p {
     margin: 0;
-    max-width: 60%;
 
     padding: 10px 16px;
 
@@ -506,10 +488,134 @@ body {
     line-height: 1.4;
 
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+
+    word-wrap: break-word;
 }
 
-/* INPUT BAR (3rd div) */
-.chatroom-wrapper > div:nth-child(3) {
+/* WhatsApp-style "sent" bubble — every 2nd message, right-aligned, gradient */
+.chatroom-wrapper > div:nth-child(3) > div:not(.chat-input-bar):nth-of-type(even) {
+    align-self: flex-end;
+}
+
+.chatroom-wrapper > div:nth-child(3) > div:not(.chat-input-bar):nth-of-type(even) strong {
+    align-self: flex-end;
+}
+
+.chatroom-wrapper > div:nth-child(3) > div:not(.chat-input-bar):nth-of-type(even) p {
+    background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+    border: none;
+    border-radius: 16px 4px 16px 16px;
+
+    color: #0D0F22;
+}
+
+/* =========================
+   MEMBERS MENU (top-right, overlaid on header)
+   ========================= */
+
+.members-menu {
+    position: absolute;
+    top: 0;
+    right: 24px;
+
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+}
+
+.member-button {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.member-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(1.05);
+}
+
+.member-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 180px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+
+    padding: 8px;
+
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+
+    z-index: 10;
+}
+
+.members-menu:hover .member-dropdown,
+.members-menu:focus-within .member-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.member-dropdown p {
+    margin: 0;
+
+    padding: 10px 14px;
+
+    border-radius: 8px;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: default;
+
+    transition: background 0.15s ease;
+}
+
+.member-dropdown p:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* =========================
+   CHAT INPUT BAR
+   ========================= */
+
+.chat-input-bar {
+    width: 100%;
+
     display: flex;
     align-items: center;
     gap: 12px;
@@ -518,9 +624,11 @@ body {
 
     background: var(--card);
     border-top: 1px solid var(--card-border);
+
+    box-sizing: border-box;
 }
 
-.chatroom-wrapper > div:nth-child(3) input {
+.chat-input-bar input {
     flex: 1;
 
     padding: 13px 18px;
@@ -539,16 +647,16 @@ body {
     transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.chatroom-wrapper > div:nth-child(3) input::placeholder {
+.chat-input-bar input::placeholder {
     color: var(--muted);
 }
 
-.chatroom-wrapper > div:nth-child(3) input:focus {
+.chat-input-bar input:focus {
     border-color: var(--accent-2);
     background: rgba(255, 255, 255, 0.05);
 }
 
-.chatroom-wrapper > div:nth-child(3) button {
+.chat-input-bar button {
     flex-shrink: 0;
 
     width: 46px;
@@ -561,11 +669,7 @@ body {
     border: none;
     border-radius: 50%;
 
-    background: linear-gradient(
-            90deg,
-            var(--accent-2),
-            var(--accent-1)
-    );
+    background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
 
     color: #0D0F22;
     font-size: 18px;
@@ -577,7 +681,7 @@ body {
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.chatroom-wrapper > div:nth-child(3) button:hover {
+.chat-input-bar button:hover {
     transform: scale(1.06);
     box-shadow: 0 10px 24px rgba(108, 92, 231, 0.5);
 }
