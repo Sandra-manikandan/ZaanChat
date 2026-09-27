@@ -1,13 +1,14 @@
 import "../pages/pages.css"
 import {Link} from "react-router-dom";
 
-function MemberList(){
+function MemberList({members}){
     return(
         <div className="member-dropdown">
-            <p>Sandra</p>
-            <p>Rahul</p>
-            <p>Anu</p>
-            <p>Alex</p>
+            {members.map((member)=>(
+                <p key={member.id}>
+                {member.name}
+                </p>
+            ))}
         </div>
     );
 }

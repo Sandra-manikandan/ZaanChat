@@ -1,7 +1,8 @@
 import {Link} from "react-router-dom";
 import "./pages.css";
-import {useState, useStsrte} from "react";
+import {useState} from "react";
 import {useNavigate} from "react-router-dom";
+import { getChatByCode,joinChat } from "../service/ChatService";
 
 function JoinChat(){
 
@@ -9,12 +10,26 @@ function JoinChat(){
     const [name,setName]=useState("");
     const navigate=useNavigate();
 
-    function handleJoin(){
+   async function handleJoin(){
 
         if(chatCode.trim() === "" || name.trim()===""){
             return;
         }
-        navigate("/Chat-Room",{state:{name,chatCode}});
+
+        try{
+
+            const response=await getChatByCode(chatCode);
+            console.log("Chat found:", response.data);
+
+            const userResponse = await joinChat(name, chatCode);
+
+            console.log("User joined:", userResponse.data);
+            navigate("/Chat-Room",{state:{name,chatCode,userId:userResponse.data.id}});
+        }
+        catch (error) {
+            console.error("Chat not found:", error);
+            alert("Invalid chat code");
+        }
     }
     return(
         <div className={"join-chat-wrapper"}>

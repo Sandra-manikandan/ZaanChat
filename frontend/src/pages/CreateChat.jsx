@@ -1,4 +1,5 @@
 import "./pages.css";
+import { createChat,createUser } from "../service/ChatService";
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
 
@@ -9,12 +10,24 @@ function CreateChat(){
     const [chatCode, setChatCode] = useState("");
     const navigate = useNavigate();
 
-    function generateCode(){
+    async function generateCode(){
 
+        console.log("GENERATE CODE FUNCTION CALLED");
         const code=Math.random().toString(36).substring(2,8).toUpperCase();
 
-       // console.log(code);
+        console.log("Generated code:", code);
         setChatCode(code);
+
+        try {
+            const chatResponse = await createChat(code);
+            console.log("Chat:", chatResponse.data);
+
+            const userResponse = await createUser(name, email,code);
+            console.log("User:", userResponse.data);
+
+        } catch (error) {
+            console.error(error);
+        }
 
 
     }

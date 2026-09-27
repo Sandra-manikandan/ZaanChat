@@ -16,4 +16,9 @@ public class ChatService {
     public Chat createChat(Chat chat) {
         return chatRepository.save(chat);
     }
+
+    public Chat findByChatCode(String chatCode) {
+        return chatRepository.findByChatCode(chatCode)
+                .orElse(null);
+    }
 }

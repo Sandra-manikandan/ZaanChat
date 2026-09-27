@@ -1,33 +1,62 @@
 import Message from "../components/Message.jsx"
-import { useState} from "react";
+import { useState,useEffect} from "react";
 import  MemberList from "../components/MemberList.jsx"
 import ChatInput from "../components/ChatInput.jsx";
 import {useLocation} from "react-router-dom";
+import { sendMessage } from "../service/ChatService";
 import "./pages.css";
 
 function ChatRoom(){
 
     const location=useLocation();
 
-    const {name,chatCode}= location.state ||{};
+    const {name,chatCode,userId}= location.state ||{};
+
     const [showMembers,setShowMembers]=useState(false)
-    const[messages,setMessages]=useState([{
-        sender:"Sandra",
-        message: "Hey"
-        },
-        {
-            sender: "Pavi",
-            message: "Hlo"
-        }
-    ])
+    const [messages, setMessages] = useState([]);
+    const [members, setMembers] = useState([]);
 
-    function handleSendMessage(messageText){
 
-        const newMessage={
-            sender:name,
-            message:messageText
+    useEffect(() => {
+        async function loadMembers() {
+            try {
+                const response = await fetch(
+                    `http://localhost:8080/api/users/members?chatCode=${chatCode}`
+                );
+
+                const data = await response.json();
+
+                setMembers(data);
+            } catch (error) {
+                console.error("Failed to load members:", error);
+            }
         }
-        setMessages([...messages,newMessage]);
+
+        if (chatCode) {
+            loadMembers();
+        }
+    }, [chatCode]);
+
+   async  function handleSendMessage(messageText){
+
+        try {
+            const response = await sendMessage(
+                messageText,
+                userId,
+                chatCode
+            );
+
+            console.log("Message sent:", response.data);
+            const newMessage={
+                sender:name,
+                message:messageText
+            }
+            setMessages([...messages,newMessage]);
+        }catch (error) {
+            console.error("Failed to send message:", error);
+        }
+
+
     }
     return(
 
@@ -41,7 +70,7 @@ function ChatRoom(){
                     👥
                 </button>
 
-                {showMembers && <MemberList />}
+                {showMembers && <MemberList members={members} />}
 
 
             </div>
