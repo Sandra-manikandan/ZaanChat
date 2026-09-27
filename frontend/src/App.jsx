@@ -14,7 +14,7 @@ function App(){
               <Route path={"/"} element={<Home/>}/>
               <Route path={"/Create-Chat"} element={<CreateChat/>}/>
               <Route path={"/Join-Chat"} element={<JoinChat/>}/>
-              <Route path={"Chat-Room"} element={<ChatRoom/>}/>
+              <Route path={"/Chat-Room"} element={<ChatRoom/>}/>
           </Routes>
       </BrowserRouter>
   );

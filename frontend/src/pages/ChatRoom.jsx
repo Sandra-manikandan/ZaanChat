@@ -2,9 +2,14 @@ import Message from "../components/Message.jsx"
 import { useState} from "react";
 import  MemberList from "../components/MemberList.jsx"
 import ChatInput from "../components/ChatInput.jsx";
+import {useLocation} from "react-router-dom";
 import "./pages.css";
 
 function ChatRoom(){
+
+    const location=useLocation();
+
+    const {name,chatCode}= location.state ||{};
     const [showMembers,setShowMembers]=useState(false)
     const[messages,setMessages]=useState([{
         sender:"Sandra",
@@ -19,7 +24,7 @@ function ChatRoom(){
     function handleSendMessage(messageText){
 
         const newMessage={
-            sender:"Sandra",
+            sender:name,
             message:messageText
         }
         setMessages([...messages,newMessage]);
@@ -28,7 +33,7 @@ function ChatRoom(){
 
         <div className={"chatroom-wrapper"}>
             <div>
-               <h2>Chat Code</h2>
+               <h2>{chatCode}</h2>
             </div>
 
             <div className="members-menu">
