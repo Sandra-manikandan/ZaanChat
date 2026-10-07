@@ -58,6 +58,21 @@ function ChatRoom(){
 
 
     }
+    useEffect(() => {
+
+        const socket = new WebSocket("ws://localhost:8080/ws");
+
+        socket.onopen = () => {
+            console.log("WebSocket connected");
+
+            socket.send("Hello from React");
+        };
+
+        socket.onclose = () => {
+            console.log("WebSocket disconnected");
+        };
+
+    }, []);
     return(
 
         <div className={"chatroom-wrapper"}>
