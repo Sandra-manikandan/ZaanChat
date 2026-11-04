@@ -4,6 +4,7 @@ import MemberList from "../components/MemberList.jsx";
 import ChatInput from "../components/ChatInput.jsx";
 import { useLocation } from "react-router-dom";
 import "./pages.css";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
 
 function ChatRoom() {
     const location = useLocation();
@@ -18,7 +19,7 @@ function ChatRoom() {
         if (!chatCode) return;
         try {
             const response = await fetch(
-                `http://localhost:8080/api/users/members?chatCode=${encodeURIComponent(chatCode)}`
+                `${API_URL}/users/members?chatCode=${encodeURIComponent(chatCode)}`
             );
             if (!response.ok) {
                 throw new Error("Failed to load members");
@@ -53,7 +54,8 @@ function ChatRoom() {
             return;
         }
 
-        const socket = new WebSocket("ws://localhost:8080/ws");
+        const WS_URL = API_URL.replace(/^http/, "ws").replace(/\/api$/, "");
+        const socket = new WebSocket(`${WS_URL}/ws`);
         socketRef.current = socket;
 
         socket.onopen = () => {
