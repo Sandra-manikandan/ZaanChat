@@ -10,7 +10,6 @@ import com.example.ZaanChat.websocket.ChatWebSocketHandler;
 @EnableWebSocket
 public class WebSocketConfig implements WebSocketConfigurer {
 
-```
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         registry.addHandler(new ChatWebSocketHandler(), "/ws")
@@ -19,6 +18,4 @@ public class WebSocketConfig implements WebSocketConfigurer {
                         "https://zaan-chat.vercel.app"
                 );
     }
-```
-
 }
